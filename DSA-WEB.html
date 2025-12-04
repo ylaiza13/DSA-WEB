@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures and Algorithms Website</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-size: cover;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #666;
+        }
+        h1, h2, h3 {
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.1);
+        }
+        .home {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .nav-button {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background: #666;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            border: 2px solid #999;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            background: #999;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: #f5f5f5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+        .code {
+            background: #e0e0e0;
+            padding: 15px;
+            border-left: 5px solid #666;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border: 1px solid #ccc;
+            color: #000;
+        }
+        .toggle {
+            cursor: pointer;
+            background: #666;
+            color: #fff;
+            padding: 12px;
+            border: 2px solid #999;
+            border-radius: 8px;
+            width: 100%;
+            text-align: left;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .toggle:hover {
+            background: #999;
+            transform: scale(1.02);
+        }
+        .content {
+            display: none;
+            padding: 15px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #e0e0e0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+        .step {
+            margin-left: 20px;
+            list-style: decimal;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Home Page Section -->
+        <div id="home" class="home">
+            <h1>Welcome to the Data Structures and Algorithms Project</h1>
+            <p>This is a group project website. Explore algorithms, pseudocode, and Python implementations of key data structures. All content is step-by-step with explanations.</p>
+            <p><strong>Project Team:</strong> [Arellano, Bantugan, De Guzman, Doltac, Corpuz, Cuaresma, Quimado, Velasquez Ocariza, Peralta]</p>
+            <p>Navigate below to dive in!</p>
+            <a href="#algorithms" class="nav-button">Go to Algorithms</a>
+            <a href="#datastructures" class="nav-button">Go to Data Structures</a>
+        </div>
+
+        <div id="algorithms" class="section">
+            <h2>Section A: 10 Algorithms with Pseudocode</h2>
+            <button class="toggle" onclick="toggleSection('algo1')">1. Bubble Sort</button>
+            <div id="algo1" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Start with an array of elements.</li>
+                    <li>Compare adjacent elements and swap if out of order.</li>
+                    <li>Repeat for each pair, reducing the range each pass.</li>
+                    <li>Continue until no swaps are needed.</li>
+                </ol>
+                <h3>Pseudocode</h3>
+                <div class="code">
+                    procedure bubbleSort(A: list of sortable items)<br>
+                    &nbsp;&nbsp;n = length(A)<br>
+                    &nbsp;&nbsp;for i from 0 to n-1<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;for j from 0 to n-i-1<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if A[j] > A[j+1]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap A[j] and A[j+1]<br>
+                    end procedure
+                </div>
+            </div>
+
+            <button class="toggle" onclick="toggleSection('algo2')">2. Quick Sort</button>
+            <div id="algo2" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Choose a pivot element.</li>
+                    <li>Partition the array into elements less than and greater than pivot.</li>
+                    <li>Recursively sort the sub-arrays.</li>
+                    <li>Combine the results.</li>
+                </ol>
+                <h3>Pseudocode</h3>
+                <div class="code">
+                    procedure quickSort(A, low, high)<br>
+                    &nbsp;&nbsp;if low < high<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;pivot = partition(A, low, high)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;quickSort(A, low, pivot-1)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;quickSort(A, pivot+1, high)<br>
+                    procedure partition(A, low, high)<br>
+                    &nbsp;&nbsp;pivot = A[high]<br>
+                    &nbsp;&nbsp;i = low - 1<br>
+                    &nbsp;&nbsp;for j from low to high-1<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if A[j] < pivot<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i++<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap A[i] and A[j]<br>
+                    &nbsp;&nbsp;swap A[i+1] and A[high]<br>
+                    &nbsp;&nbsp;return i+1
+                </div>
+            </div>
+
+            <button class="toggle" onclick="toggleSection('algo3')">3. Binary Search</button>
+            <div id="algo3" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Assume the array is sorted.</li>
+                    <li>Set low and high pointers.</li>
+                    <li>Find mid; compare with target.</li>
+                    <li>Adjust pointers and repeat.</li>
+                </ol>
+                <h3>Pseudocode</h3>
+                <div class="code">
+                    procedure binarySearch(A, target)<br>
+                    &nbsp;&nbsp;low = 0, high = length(A)-1<br>
+                    &nbsp;&nbsp;while low <= high<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;mid = (low + high) / 2<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if A[mid] == target return mid<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;else if A[mid] < target low = mid + 1<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;else high = mid - 1<br>
+                    &nbsp;&nbsp;return -1
+                </div>
+            </div>
+
+        </div>
+
+        <div id="datastructures" class="section">
+            <h2>Section B: Python Implementations of Data Structures</h2>
+            <button class="toggle" onclick="toggleSection('ds1')">1. Array</button>
+            <div id="ds1" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Use Python lists as dynamic arrays.</li>
+                    <li>Implement basic operations: insert, delete, access.</li>
+                    <li>Handle resizing if needed.</li>
+                </ol>
+                <h3>Python Implementation</h3>
+                <div class="code">
+                    class Array:<br>
+                    &nbsp;&nbsp;def __init__(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.data = []<br>
+                    <br>
+                    &nbsp;&nbsp;def insert(self, index, value):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.data.insert(index, value)<br>
+                    <br>
+                    &nbsp;&nbsp;def delete(self, index):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return self.data.pop(index)<br>
+                    <br>
+                    &nbsp;&nbsp;def access(self, index):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return self.data[index]<br>
+                    <br>
+                    # C++ equivalent: Use std::vector for dynamic array.
+                </div>
+            </div>
+
+            <button class="toggle" onclick="toggleSection('ds2')">2. Stacks (Infix, Prefix, Postfix)</button>
+            <div id="ds2" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Implement stack with push/pop.</li>
+                    <li>For infix to postfix: Use stack for operators.</li>
+                    <li>Handle precedence and parentheses.</li>
+                    <li>Evaluate postfix similarly.</li>
+                </ol>
+                <h3>Python Implementation</h3>
+                <div class="code">
+                    class Stack:<br>
+                    &nbsp;&nbsp;def __init__(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.items = []<br>
+                    <br>
+                    &nbsp;&nbsp;def push(self, item):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.items.append(item)<br>
+                    <br>
+                    &nbsp;&nbsp;def pop(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return self.items.pop()<br>
+                    <br>
+                    def infix_to_postfix(expression):<br>
+                    &nbsp;&nbsp;stack = Stack()<br>
+                    &nbsp;&nbsp;output = []<br>
+                    &nbsp;&nbsp;for char in expression:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if char.isalnum(): output.append(char)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;elif char == '(': stack.push(char)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;elif char == ')':<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while stack.items and stack.items[-1] != '(': output.append(stack.pop())<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack.pop()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;else:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while stack.items and precedence(char) <= precedence(stack.items[-1]): output.append(stack.pop())<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack.push(char)<br>
+                    &nbsp;&nbsp;while stack.items: output.append(stack.pop())<br>
+                    &nbsp;&nbsp;return ''.join(output)<br>
+                    <br>
+                    # C++ equivalent: Use std::stack.
+                </div>
+            </div>
+
+            <button class="toggle" onclick="toggleSection('ds3')">3. Queues</button>
+            <div id="ds3" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Use a list for FIFO queue.</li>
+                    <li>Implement enqueue (add to end) and dequeue (remove from front).</li>
+                    <li>Handle empty queue checks.</li>
+                </ol>
+                <h3>Python Implementation</h3>
+                <div class="code">
+                    class Queue:<br>
+                    &nbsp;&nbsp;def __init__(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.items = []<br>
+                    <br>
+                    &nbsp;&nbsp;def enqueue(self, item):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.items.append(item)<br>
+                    <br>
+                    &nbsp;&nbsp;def dequeue(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return self.items.pop(0)<br>
+                    <br>
+                    &nbsp;&nbsp;def is_empty(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return len(self.items) == 0<br>
+                    <br>
+                    # C++ equivalent: Use std::queue.
+                </div>
+            </div>
+
+            <button class="toggle" onclick="toggleSection('ds4')">4. Trees (Inorder, Preorder, Postorder)</button>
+            <div id="ds4" class="content">
+                <h3>Step-by-Step Explanation</h3>
+                <ol class="step">
+                    <li>Define a Node class with left/right children.</li>
+                    <li>Implement traversals recursively.</li>
+                    <li>Inorder: Left, root, right.</li>
+                    <li>Preorder: Root, left, right.</li>
+                    <li>Postorder: Left, right, root.</li>
+                </ol>
+                <h3>Python Implementation</h3>
+                <div class="code">
+                    class Node:<br>
+                    &nbsp;&nbsp;def __init__(self, value):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.value = value<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.left = None<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;self.right = None<br>
+                    <br>
+                    def inorder(root):<br>
+                    &nbsp;&nbsp;if root:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;inorder(root.left)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(root.value)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;inorder(root.right)<br>
+                    <br>
+                    def preorder(root):<br>
+                    &nbsp;&nbsp;if root:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(root.value)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;preorder(root.left)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;preorder(root.right)<br>
+                    <br>
+                    def postorder(root):<br>
+                    &nbsp;&nbsp;if root:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;postorder(root.left)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;postorder(root.right)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(root.value)<br>
+                    <br>
+                    # C++ equivalent: Use struct for Node, recursive functions.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(id) {
+            const content = document.getElementById(id);
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
